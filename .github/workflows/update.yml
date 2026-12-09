@@ -22,14 +22,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
       - name: Install osmium
-        run: pip install osmium
+        run: pip install "osmium>=4,<5"
 
       - name: Download South Korea extract
         # "latest"가 아직 올라오지 않은 오늘 파일을 가리킬 때가 있어서 최근 날짜 파일을 차례로 시도한다.
@@ -49,16 +49,16 @@ jobs:
       - name: Extract tiles
         run: |
           python scripts/extract.py korea.osm.pbf site/v1 0.1
-          cp README.md site/index.md
+          cp site_index.html site/index.html
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Record update
         run: |
