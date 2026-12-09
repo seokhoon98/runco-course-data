@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>런코 코스 데이터</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; }
+  p.sub { color: #6b7280; margin-top: 0; }
+  code { background: rgba(127,127,127,.15); padding: .1em .35em; border-radius: .25em; font-size: .92em; }
+  ul { padding-left: 1.2rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid rgba(127,127,127,.3); font-size: .85rem; color: #6b7280; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+<h1>런코 코스 데이터</h1>
+<p class="sub">Runco course data — 한국 OpenStreetMap에서 뽑은 달리기 코스 후보</p>
+
+<p>런코(Runco) 앱의 주변 코스 추천에 쓰는 데이터입니다. 한국 OpenStreetMap 원본에서 아래 항목만 골라 약 0.1° 칸 단위 JSON 파일로 나눠 둡니다.</p>
+<ul>
+  <li>육상 트랙 (<code>leisure=track</code>)</li>
+  <li>이름이 있는 공원 (<code>leisure=park</code>)</li>
+  <li>이름이 있는 산책로·자전거길 (<code>highway=footway|path|cycleway</code>)</li>
+</ul>
+
+<h2>쓰는 법</h2>
+<ul>
+  <li>칸 파일: <code>v1/{floor(위도/0.1)}_{floor(경도/0.1)}.json</code> — Overpass 응답과 같은 <code>elements</code> 형식</li>
+  <li>현재 데이터 정보: <a href="v1/meta.json">v1/meta.json</a></li>
+</ul>
+
+<p>매달 GitHub Actions가 <a href="https://download.geofabrik.de/asia/south-korea.html">Geofabrik</a> 한국 추출본으로 새로 만들어 GitHub Pages에 올립니다.</p>
+<p>앱 소개와 개인정보 처리방침은 <a href="https://seokhoon98.github.io/">런코 사이트</a>에 있습니다.</p>
+
+<footer>
+  데이터 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> 라이선스로 제공됩니다.
+</footer>
+</body>
+</html>
